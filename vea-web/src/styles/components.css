@@ -1,15 +1,33 @@
 /* 组件层：按钮变体、卡片、画廊、面板、播放器、会话、设置、弹窗、提示。 */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(148px,11.5vw,210px)),1fr));gap:12px;padding:6px 0 20px}
+/* 网格列数由 --cols 控制（随工具栏缩放滑块变化，最大固定两列） */
+.grid{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:12px;padding:6px 0 20px}
 .item{background:#2c2c30;display:block;overflow:hidden;border-radius:9px;text-align:left;padding:0;width:100%;border:1px solid #37373b;position:relative}
 .selected{outline:2px solid var(--b);outline-offset:-1px}
 .thumb{aspect-ratio:1.65;background-size:cover;background-position:center;position:relative}
 .thumb-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.thumb-scrub{cursor:ew-resize}
+.thumb-scrub{cursor:ew-resize;user-select:none;touch-action:pan-y}
+/* 悬停/拖动预览进度条：仅在悬停或按住拖动时出现 */
+.thumb-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff2e;opacity:0;transition:opacity .15s;pointer-events:none}
+.thumb-scrub:hover .thumb-progress,.thumb-scrub.dragging .thumb-progress{opacity:1}
+.thumb-progress i{display:block;height:100%;background:var(--b)}
 /* 中栏工具栏的搜索框：固定较窄宽度，右侧用 .grow 占位保持同步按钮贴右 */
 .bar .search{flex:0 0 auto;width:clamp(140px,18vw,200px)}
+.bar .search:hover{border-color:#5d5c61;background:#242428}
+/* 工具栏内的图标按钮、文字按钮与搜索框统一高度 */
+.bar button,.bar .search{height:36px}
+/* 工具栏纯图标按钮：统一的 40×40 悬浮底色块（圆角 8），图标居中 */
+.bar .icon-btn{width:40px;height:40px;padding:0;margin:0;border-radius:8px;flex:none}
+/* 悬浮气泡（按 Figma Toast / Default：22px 高、4px 圆角、4/6 内边距、12px 白字、#18181A 底 + 1px #5D5C61 描边、12px 背景模糊） */
+.app-tip{position:fixed;z-index:120;padding:4px 6px;border-radius:4px;
+  background:#18181a;border:1px solid #5d5c61;color:#fff;
+  font-size:12px;line-height:14.4px;font-weight:400;white-space:nowrap;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  pointer-events:none;opacity:0;transition:opacity .12s ease}
+.app-tip.show{opacity:1}
 /* 浅蓝实心按钮：详情栏「选作素材」，比主按钮弱一档 */
-.light{background:#93aecf;color:#0d1826}
-.light:hover{background:#a5bedb;color:#0d1826}
+/* 素材选择按钮（选作素材 / 已选共用）：默认 #2F2F33，悬浮 #46464D */
+.picked{background:#2f2f33;color:#ededf1}
+.picked:hover{background:#46464d;color:#ededf1}
 /* 双击文件卡后的全屏播放浮层 */
 .lightbox{position:fixed;inset:0;z-index:60;background:#000000e6;display:grid;place-items:center;padding:40px}
 .lightbox-video{max-width:100%;max-height:100%;border-radius:8px;background:#000}
@@ -18,6 +36,8 @@
   display:grid;place-items:center;cursor:pointer}
 .lightbox-exit:hover{background:#ffffff1f;color:#fff}
 .time{position:absolute;right:7px;bottom:6px;background:#08090aab;color:white;font-size:11px;padding:1px 5px;border-radius:4px;font-variant-numeric:tabular-nums}
+/* 已选中标签：位于缩略图右上角，点击「选作素材」后出现，蓝底白字 */
+.picked-tag{position:absolute;right:7px;top:6px;background:#368bff;color:#fff;font-size:11px;padding:1px 5px;border-radius:4px}
 .caption{padding:9px 11px;overflow:hidden;text-overflow:ellipsis}
 .caption small{display:block;margin-top:3px}
 .folder{margin-top:9px;overflow:visible;background:#303035}
@@ -55,10 +75,16 @@ textarea{resize:none;border:none;background:transparent}
 .form .panel{padding:18px 24px;margin:18px 0}
 .form h3{font-size:15px}
 .form .split{margin:15px 0}
-dialog{width:600px;max-height:85vh;background:#242428;color:white;padding:22px;border:1px solid #46464c;border-radius:14px;box-shadow:0 24px 90px #0009}
-dialog::backdrop{background:#0009}
-dialog p{margin:9px 0}
-dialog .wide{margin-top:9px;justify-content:flex-start}
+.dialog-backdrop{position:fixed;inset:0;z-index:100;background:#0009;display:grid;place-items:center;padding:24px}
+.dialog{width:600px;max-width:100%;max-height:85vh;overflow:auto;background:#242428;color:white;padding:22px;border:1px solid #46464c;border-radius:14px;box-shadow:0 24px 90px #0009}
+.dialog p{margin:9px 0}
+/* 弹窗标题与下方说明文案之间的间距收紧 */
+.dialog .dialog-head + p{margin-top:4px}
+.dialog .wide{margin-top:9px;justify-content:flex-start}
+/* 弹窗右上角关闭按钮：正方形悬浮底色块 */
+.dialog .dialog-head > button{width:32px;height:32px;padding:0;margin:0;border-radius:6px;flex:none}
+/* 层级行内的图标按钮（上移 / 移除此层）：同样使用正方形悬浮底色块 */
+.dialog .level-row > button{width:32px;height:32px;padding:0;margin:0;border-radius:6px;flex:none}
 #toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:9px;background:#38506d;z-index:5}
 #toast:empty{display:none}
 .tag{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -70,20 +96,49 @@ dialog .wide{margin-top:9px;justify-content:flex-start}
 .selectedText{color:#86baff}
 
 /* 智能目录标题行：按设计稿 sidebar-item 的尺寸与排版（280×42，内边距 10/12，
-   块间距 12，文字 14px/20 #9096A2，实心箭头 8×14 与文字间距 2）；
+   块间距 12，文字 12px/20 #9096A2，实心箭头 8×14 与文字间距 2）；
    底色按需求改为透明，不使用卡片背景 */
-.section-head{display:flex;align-items:center;gap:12px;height:42px;padding:10px 12px;
-  background:transparent;border-radius:4px;margin:2px 0}
+/* 顶部间距 10px（与上方「全部视频」按钮下边距折叠后共 10px）；
+   左内边距 6px 让标题文字与下方各行的图标左对齐；右内边距 3px 让右侧设置图标的右边缘与下方各行的数字列对齐 */
+.section-head{display:flex;align-items:center;gap:12px;height:42px;padding:10px 3px 10px 6px;
+  background:transparent;border-radius:4px;margin:10px 0 2px}
 .section-head .section-title{flex:0 0 auto;width:auto;margin:0;padding:0;border:0;background:transparent;
-  font-size:14px;line-height:20px;font-weight:400;color:#9096a2}
+  font-size:12px;line-height:20px;font-weight:400;color:#9096a2}
 .section-head .section-title:hover{background:transparent;color:#c8ccd4}
 .tree-caret{flex:0 0 auto;width:14px;height:14px;margin:0;padding:0;border:0;background:transparent;
   display:grid;place-items:center;color:#9096a2;cursor:pointer}
 .tree-caret:hover{background:transparent;color:#c8ccd4}
-.tree-caret .solid-caret{display:block;width:6px;height:10px;transition:transform .16s ease}
-.tree-caret.open .solid-caret{transform:rotate(90deg)}
+.tree-caret svg{display:block;width:14px;height:14px}
+/* 层级配置弹窗内的下拉框：隐藏原生箭头，改用统一的 chevron 图标 */
+.select-wrap{position:relative;display:flex;align-items:center}
+.select-wrap select{width:100%;-webkit-appearance:none;appearance:none;padding-right:28px}
+.select-wrap .select-caret{position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;color:#9096a2;pointer-events:none}
 .section-head .section-action{margin:0 0 0 auto;width:20px;height:20px;flex:0 0 auto;padding:0;border:0;
   border-radius:4px;background:transparent;display:grid;place-items:center;color:#9096a2}
-.section-head .section-action:hover{background:#37373c;color:white}
-/* 整理页左栏分组标题（文件目录 / 整理范围）与「智能目录」标题统一为 14px/20 */
-.organize-sidebar .group{font-size:14px;line-height:20px}
+.section-head .section-action:hover{color:white}
+/* 文件目录标题行：与「智能目录」标题行完全同款（42px 行高、12px/20 #9096a2、上间距 10px），
+   左内边距 6px 与下方图标左对齐 */
+.organize-sidebar .group{display:flex;align-items:center;gap:2px;height:42px;margin:10px 0 2px;
+  padding:10px 3px 10px 6px;font-size:12px;line-height:20px;font-weight:400;color:#9096a2;
+  background:transparent;border-radius:4px}
+/* 框选多文件：拖动时卡片不响应悬停与点击，矩形浮层仅在框选期间出现 */
+.grid.selecting{user-select:none}
+.grid.selecting .item{pointer-events:none}
+.marquee{position:fixed;z-index:70;border:1px solid var(--b);background:#368bff26;border-radius:2px;pointer-events:none}
+/* 工具栏左侧缩放控件：减号 / 加号按钮 40×40（与图标按钮悬浮底色块一致），默认无底色，仅悬停时显示底色 */
+.bar .zoom{display:flex;align-items:center;gap:6px;flex:none}
+.bar .zoom .zoom-btn{width:40px;height:40px;padding:0;margin:0;border-radius:8px;flex:none;
+  display:grid;place-items:center;background:transparent;color:#b2b2b4}
+.bar .zoom .zoom-btn:hover:not(:disabled){background:#37373c;color:white}
+/* 轨道 132×4 画在外层并垂直居中；输入框与圆点同高（16），圆点天然与轨道上下居中对齐 */
+.bar .zoom .zoom-track{position:relative;display:flex;align-items:center;flex:none;width:132px;height:16px}
+.bar .zoom .zoom-track::before{content:"";position:absolute;left:0;right:0;height:4px;border-radius:2px;
+  background:linear-gradient(to right,#b1b1b4 var(--fill,50%),#67686c var(--fill,50%))}
+.bar .zoom input.zoom-range{position:relative;z-index:1;-webkit-appearance:none;appearance:none;
+  width:100%;height:16px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+.bar .zoom input.zoom-range::-webkit-slider-runnable-track{height:16px;background:transparent}
+.bar .zoom input.zoom-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;
+  margin:0;border:0;border-radius:50%;background:#fff;cursor:pointer}
+.bar .zoom input.zoom-range::-moz-range-track{height:16px;background:transparent}
+.bar .zoom input.zoom-range::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;cursor:pointer}

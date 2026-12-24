@@ -55,13 +55,15 @@ export interface ChatMessage {
 /** 智能目录树节点 */
 export interface TreeNode {
   key: string
+  /** 从根到当前节点的完整路径（用于独立记录展开状态） */
+  path: string[]
   count: number
   depth: number
   /** 命中当前路径前缀 */
   active: boolean
   /** 处于最后一层，点击后不再向下钻取 */
   isLeaf: boolean
-  /** 是否为当前路径最深节点（决定高亮与展开箭头） */
+  /** 是否处于展开状态（各节点独立记录，互不影响） */
   expanded: boolean
   children: TreeNode[]
 }

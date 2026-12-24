@@ -7,10 +7,11 @@ import {
   describeLevels,
   filesInPath,
   isInPath,
+  pathKey,
 } from '@/services/directory'
 import { buildGallery } from '@/services/gallery'
 import { useLibraryStore } from '@/stores/library'
-import type { AxisKey, BrowserMode, ViewMode } from '@/types'
+import type { AxisKey, BrowserMode, VideoFile, ViewMode } from '@/types'
 
 /**
  * 智能整理页的浏览状态：目录层级、当前位置、搜索与视图选项、当前选中文件。
@@ -31,14 +32,24 @@ export const useOrganizerStore = defineStore('organizer', () => {
   const query = ref('')
   const viewMode = ref<ViewMode>('grid')
   const reverse = ref(false)
-  const selectedFileId = ref(INITIAL_SELECTED_FILE_ID)
+  /** 文件尺寸缩放滑块值：0 最小，50 默认，100 最大（两列） */
+  const zoom = ref(50)
+  /** 当前选中文件 id 列表（框选 / Shift 连续选可多选）；首个作为详情栏展示的主文件 */
+  const selectedIds = ref<string[]>([INITIAL_SELECTED_FILE_ID])
+  const selectedFileId = computed(() => selectedIds.value[0] ?? null)
+  /** 上次点击选中的文件 id，作为 Shift 连续选择的起点 */
+  const anchorId = ref<string | null>(INITIAL_SELECTED_FILE_ID)
 
   const rule = computed(() => buildRule(mode.value, levels.value))
   const levelLabel = computed(() => describeLevels(levels.value))
   /** 当前路径拼接文案（原型 group），用于弹窗展示；不再手工维护 */
   const trailPath = computed(() => trail.value.join(' / '))
-  /** 智能目录树始终按智能目录自己的路径展开，不受文件目录浏览影响 */
-  const treeNodes = computed(() => buildTree(library.files, levels.value, smartTrail.value))
+  /** 智能目录树中已展开的节点路径：各分支独立展开，点击一个节点不会收起其他节点 */
+  const expandedPaths = ref<string[][]>([])
+  /** 智能目录树始终按智能目录自己的展开状态渲染，不受文件目录浏览影响 */
+  const treeNodes = computed(() =>
+    buildTree(library.files, levels.value, smartTrail.value, expandedPaths.value),
+  )
   const gallery = computed(() =>
     buildGallery(library.files, rule.value, trail.value, query.value, reverse.value),
   )
@@ -46,6 +57,12 @@ export const useOrganizerStore = defineStore('organizer', () => {
   const currentFolderFiles = computed(() => filesInPath(library.files, rule.value, trail.value))
   const selectedFile = computed(
     () => library.files.find((file) => file.id === selectedFileId.value) ?? null,
+  )
+  /** 当前选中的全部文件（按选中顺序 / 画廊顺序） */
+  const selectedFiles = computed(() =>
+    selectedIds.value
+      .map((id) => library.files.find((file) => file.id === id))
+      .filter((file): file is VideoFile => Boolean(file)),
   )
   const rootLabel = computed(() => (mode.value === 'disk' ? library.workspace : '全部视频'))
 
@@ -55,7 +72,7 @@ export const useOrganizerStore = defineStore('organizer', () => {
     else diskTrail.value = [...path]
     query.value = ''
     const first = library.files.find((file) => isInPath(file, rule.value, path))
-    if (first) selectedFileId.value = first.id
+    selectedIds.value = first ? [first.id] : []
   }
 
   function visitSmart() {
@@ -70,23 +87,80 @@ export const useOrganizerStore = defineStore('organizer', () => {
 
   function applyLevels(next: AxisKey[]) {
     levels.value = next.slice(0, MAX_LEVELS)
+    expandedPaths.value = []
     mode.value = 'smart'
     visit([])
   }
 
   function selectFile(id: string) {
-    selectedFileId.value = id
+    selectedIds.value = [id]
+    anchorId.value = id
   }
 
-  /** 点击智能目录树节点：始终回到智能目录浏览，并沿用智能目录自身的展开路径 */
-  function selectNode(depth: number, key: string) {
-    mode.value = 'smart'
-    visit([...smartTrail.value.slice(0, depth), key])
+  /** 框选多个文件（传空数组即清空选中） */
+  function selectFiles(ids: string[]) {
+    const next = [...new Set(ids)]
+    selectedIds.value = next
+    anchorId.value = next[0] ?? null
   }
 
-  function collapseNode(depth: number) {
+  /** Command / Ctrl + 单击：切换该文件的选中状态，实现不连续多选 */
+  function toggleSelectFile(id: string) {
+    if (selectedIds.value.includes(id)) {
+      const next = selectedIds.value.filter((item) => item !== id)
+      selectedIds.value = next
+      if (anchorId.value === id) anchorId.value = next[0] ?? null
+    } else {
+      selectedIds.value = [...selectedIds.value, id]
+      anchorId.value = id
+    }
+  }
+
+  /** Shift + 单击：按当前画廊顺序，从上次点击的文件连续选到当前文件 */
+  function selectRangeTo(id: string) {
+    const ids = gallery.value.files.map((file) => file.id)
+    const to = ids.indexOf(id)
+    const from = ids.indexOf(anchorId.value ?? selectedFileId.value ?? '')
+    if (to === -1 || from === -1) {
+      selectFile(id)
+      return
+    }
+    const [start, end] = from <= to ? [from, to] : [to, from]
+    selectedIds.value = ids.slice(start, end + 1)
+  }
+
+  /** 取消多选：只保留当前主文件（第一个选中项） */
+  function cancelMultiSelection() {
+    if (selectedIds.value.length <= 1) return
+    const first = selectedIds.value[0]
+    selectedIds.value = [first]
+    anchorId.value = first
+  }
+
+  /** 点击智能目录树节点：展开该节点并进入该路径，其他已展开的分支保持展开 */
+  function selectNode(path: string[]) {
     mode.value = 'smart'
-    visit(smartTrail.value.slice(0, depth))
+    const key = pathKey(path)
+    if (!expandedPaths.value.some((item) => pathKey(item) === key)) {
+      expandedPaths.value = [...expandedPaths.value, [...path]]
+    }
+    visit([...path])
+  }
+
+  /** 收起某个节点：仅收起它自身及其子孙，其他已展开分支不受影响 */
+  function collapseNode(path: string[]) {
+    mode.value = 'smart'
+    const key = pathKey(path)
+    const descendantPrefix = `${key}\u0000`
+    expandedPaths.value = expandedPaths.value.filter((item) => {
+      const itemKey = pathKey(item)
+      return itemKey !== key && !itemKey.startsWith(descendantPrefix)
+    })
+    // 当前浏览路径位于该节点之下时回到其上一级，避免停在已收起的目录里
+    const inside =
+      smartTrail.value.length >= path.length &&
+      path.every((value, index) => smartTrail.value[index] === value)
+    if (inside) visit(smartTrail.value.slice(0, path.length - 1))
   }
 
   function setQuery(value: string) {
@@ -101,6 +175,15 @@ export const useOrganizerStore = defineStore('organizer', () => {
     reverse.value = !reverse.value
   }
 
+  function setZoom(value: number) {
+    zoom.value = Math.min(100, Math.max(0, Math.round(value)))
+  }
+
+  /** 点击减号 / 加号按步长缩小或放大文件尺寸 */
+  function stepZoom(delta: number) {
+    setZoom(zoom.value + delta)
+  }
+
   return {
     mode,
     levels,
@@ -108,7 +191,10 @@ export const useOrganizerStore = defineStore('organizer', () => {
     query,
     viewMode,
     reverse,
+    zoom,
+    selectedIds,
     selectedFileId,
+    selectedFiles,
     rule,
     levelLabel,
     trailPath,
@@ -122,10 +208,16 @@ export const useOrganizerStore = defineStore('organizer', () => {
     changeToDisk,
     applyLevels,
     selectFile,
+    toggleSelectFile,
+    selectFiles,
+    selectRangeTo,
+    cancelMultiSelection,
     selectNode,
     collapseNode,
     setQuery,
     toggleView,
     toggleReverse,
+    setZoom,
+    stepZoom,
   }
 })

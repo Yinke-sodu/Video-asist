@@ -27,29 +27,43 @@ export function describeLevels(levels: AxisKey[]): string {
   return levels.map((key) => AXIS_LABEL[key]).join(' → ')
 }
 
+/** 节点路径的唯一键：按层级 key 拼接，避免 key 内含分隔符时冲突 */
+export function pathKey(path: string[]): string {
+  return path.join('\u0000')
+}
+
 /**
  * 递归构建左侧智能目录树。
- * 只有命中当前路径的节点才展开子级，与原型 `tree()` 的渲染条件一致。
+ * 展开状态由 `expanded` 路径集合决定，各分支独立展开、互不影响；
+ * 未传 `expanded` 时沿用旧行为：只展开当前路径 `trail`。
  */
 export function buildTree(
   files: VideoFile[],
   levels: AxisKey[],
   trail: string[],
+  expanded: string[][] = trail.length ? [trail] : [],
   depth = 0,
+  parentPath: string[] = [],
 ): TreeNode[] {
   if (depth >= levels.length) return []
   const dimension = levels[depth]
+  const isLeafDepth = depth === levels.length - 1
   return unique(files.map((file) => dimensionValue(file, dimension))).map((key) => {
     const children = files.filter((file) => dimensionValue(file, dimension) === key)
+    const path = [...parentPath, key]
     const active = trail[depth] === key
+    const isExpanded =
+      !isLeafDepth &&
+      expanded.some((item) => item.length > depth && path.every((value, index) => item[index] === value))
     return {
       key,
+      path,
       count: children.length,
       depth,
       active,
-      isLeaf: depth === levels.length - 1,
-      expanded: active && depth === trail.length - 1,
-      children: active ? buildTree(children, levels, trail, depth + 1) : [],
+      isLeaf: isLeafDepth,
+      expanded: isExpanded,
+      children: isExpanded ? buildTree(children, levels, trail, expanded, depth + 1, path) : [],
     }
   })
 }

@@ -4,28 +4,34 @@ import AppIcon from '@/components/ui/AppIcon.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import LevelConfigDialog from './dialogs/LevelConfigDialog.vue'
 import FileDirectoryList from './FileDirectoryList.vue'
-import OrganizeScopeSummary from './OrganizeScopeSummary.vue'
 import SmartDirectoryTree from './SmartDirectoryTree.vue'
+import { useLibraryStore } from '@/stores/library'
 import { useOrganizerStore } from '@/stores/organizer'
 
-/** 左栏：全部视频 + 智能目录 + 文件目录 + 整理范围 */
+/** 左栏：全部视频 + 智能目录 + 文件目录 */
 const organizer = useOrganizerStore()
+const library = useLibraryStore()
 
 /** 层级配置弹窗：标题或右侧设置同时打开 */
 const levelsOpen = ref(false)
 
 /** 智能目录树是否展开（纯展示状态，不下沉到 store） */
 const treeOpen = ref(true)
+
+/** 文件目录列表是否展开 */
+const dirOpen = ref(true)
 </script>
 
 <template>
   <aside class="organize-sidebar">
     <AppButton
-      icon="FolderTree"
-      label="全部视频"
+      icon="FileVideoCamera"
+      title="全部视频"
       :class="{ on: organizer.mode === 'smart' && !organizer.trailPath }"
       @click="organizer.visitSmart()"
-    />
+    >
+      全部视频<small>{{ library.totalCount }}</small>
+    </AppButton>
 
     <!-- 智能目录标题行：按设计稿为 42px 卡片行（文字 + 实心箭头 + 右侧设置） -->
     <div class="section-head">
@@ -38,16 +44,7 @@ const treeOpen = ref(true)
         :aria-expanded="treeOpen"
         @click="treeOpen = !treeOpen"
       >
-        <svg class="solid-caret" viewBox="0 0 6 10" aria-hidden="true">
-          <path
-            d="M1.7 1.7 L4.9 5 L1.7 8.3 Z"
-            fill="currentColor"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-          />
-        </svg>
+        <AppIcon :name="treeOpen ? 'ChevronDown' : 'ChevronRight'" />
       </button>
       <button class="section-action" title="设置层级" aria-label="设置层级" @click="levelsOpen = true">
         <AppIcon name="SlidersHorizontal" />
@@ -55,13 +52,19 @@ const treeOpen = ref(true)
     </div>
     <SmartDirectoryTree v-show="treeOpen" />
 
-    <hr />
-    <div class="group">文件目录</div>
-    <FileDirectoryList />
-
-    <hr />
-    <div class="group">整理范围</div>
-    <OrganizeScopeSummary />
+    <div class="group">
+      文件目录
+      <button
+        class="tree-caret"
+        :title="dirOpen ? '收起文件目录' : '展开文件目录'"
+        :aria-label="dirOpen ? '收起文件目录' : '展开文件目录'"
+        :aria-expanded="dirOpen"
+        @click="dirOpen = !dirOpen"
+      >
+        <AppIcon :name="dirOpen ? 'ChevronDown' : 'ChevronRight'" />
+      </button>
+    </div>
+    <FileDirectoryList v-show="dirOpen" />
 
     <LevelConfigDialog v-model:open="levelsOpen" />
   </aside>

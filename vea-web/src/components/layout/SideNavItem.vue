@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import AppButton from '@/components/ui/AppButton.vue'
 import type { NavItem } from '@/constants/navigation'
 
-/** 单个导航项：与原型 nav button 结构一致（图标在上、文案在下） */
+/** 单个导航项：只显示图标，名称通过悬浮气泡提示 */
 const props = defineProps<{ item: NavItem }>()
 
 const route = useRoute()
@@ -15,7 +15,9 @@ const active = computed(() => route.path === props.item.path)
 <template>
   <AppButton
     :icon="item.icon"
-    :label="item.label"
+    :title="item.label"
+    :tip="item.label"
+    data-tip-placement="right"
     :class="{ active }"
     :aria-current="active ? 'page' : undefined"
     @click="router.push(item.path)"

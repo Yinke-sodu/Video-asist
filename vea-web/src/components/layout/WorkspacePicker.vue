@@ -10,6 +10,6 @@ const open = ref(false)
 </script>
 
 <template>
-  <AppButton icon="FolderOpen" :label="library.workspace" @click="open = true" />
+  <AppButton icon="FolderOpen" :label="library.workspace" class="workspace" @click="open = true" />
   <WorkspaceDialog v-model:open="open" />
 </template>

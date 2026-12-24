@@ -4,27 +4,31 @@ import AppButton from '@/components/ui/AppButton.vue'
 import { useOrganizerStore } from '@/stores/organizer'
 import type { TreeNode } from '@/types'
 
-/** 智能目录树节点（递归）。点击当前激活节点收起，点击其他节点进入该路径。 */
+/** 智能目录树节点（递归）。选中态只跟随当前浏览路径；点击进入并展开该路径。 */
 const props = defineProps<{ node: TreeNode }>()
 const organizer = useOrganizerStore()
 
-const icon = computed(() => {
-  if (props.node.isLeaf) return 'Folder'
-  return props.node.expanded ? 'ChevronDown' : 'ChevronRight'
-})
+/** 当前页面是否正是该节点（唯一选中态，不随展开状态变化） */
+const current = computed(
+  () =>
+    organizer.mode === 'smart' &&
+    organizer.trail.length === props.node.path.length &&
+    organizer.trail.every((value, index) => value === props.node.path[index]),
+)
 
 function onClick() {
-  if (props.node.active) organizer.collapseNode(props.node.depth)
-  else organizer.selectNode(props.node.depth, props.node.key)
+  // 点击当前页对应节点：收起它自身并回到上一级；点击其他节点：进入并展开该路径
+  if (current.value && props.node.expanded) organizer.collapseNode(props.node.path)
+  else organizer.selectNode(props.node.path)
 }
 </script>
 
 <template>
   <div :style="{ paddingLeft: node.depth ? '12px' : '0' }">
     <AppButton
-      :icon="icon"
+      icon="FolderCog"
       :title="node.key"
-      :class="{ on: node.expanded }"
+      :class="{ on: current }"
       @click="onClick"
     >
       {{ node.key }}<small>{{ node.count }}</small>

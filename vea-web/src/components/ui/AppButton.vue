@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AppIcon from './AppIcon.vue'
+import { vTip } from '@/directives/tooltip'
 
 /**
  * 通用按钮：替代原型中的 btn() 工厂。
@@ -12,6 +13,8 @@ const props = defineProps<{
   label?: string
   /** 无障碍名称；缺省时回退到 label */
   title?: string
+  /** 悬浮气泡文案；传入后以自定义气泡替代浏览器原生 title 提示 */
+  tip?: string
   disabled?: boolean
 }>()
 
@@ -19,7 +22,12 @@ const accessibleName = computed(() => props.title ?? props.label)
 </script>
 
 <template>
-  <button :title="accessibleName" :aria-label="accessibleName" :disabled="disabled">
+  <button
+    v-tip="tip"
+    :title="tip ? undefined : accessibleName"
+    :aria-label="accessibleName"
+    :disabled="disabled"
+  >
     <AppIcon v-if="icon" :name="icon" />
     <template v-if="label">{{ label }}</template>
     <slot v-else />

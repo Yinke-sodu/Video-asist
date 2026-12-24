@@ -31,7 +31,14 @@ const preview = computed(() => {
 })
 
 function changeLevel(index: number, axis: AxisKey) {
-  draft.value = draft.value.map((item, position) => (position === index ? axis : item))
+  const next = [...draft.value]
+  const existing = next.indexOf(axis)
+  // 选中的维度已在其他层使用时，与该层交换位置，保证各层维度不重复
+  if (existing !== -1 && existing !== index) {
+    next[existing] = next[index]
+  }
+  next[index] = axis
+  draft.value = next
 }
 
 function moveLevel(index: number) {
@@ -64,7 +71,6 @@ function apply() {
       :key="`${index}-${axis}`"
       :axis="axis"
       :index="index"
-      :taken="draft"
       :can-remove="draft.length > 1"
       @change="changeLevel(index, $event)"
       @move-up="moveLevel(index)"
@@ -78,7 +84,6 @@ function apply() {
       class="soft"
       @click="addLevel"
     />
-    <small v-else>已达到上限 · 最多三层</small>
 
     <div class="panel">
       <small>示例路径</small>
@@ -87,7 +92,7 @@ function apply() {
 
     <div class="split">
       <AppButton label="取消" @click="emit('update:open', false)" />
-      <AppButton icon="Check" label="应用层级" class="primary" @click="apply" />
+      <AppButton label="应用层级" class="primary" @click="apply" />
     </div>
   </AppDialog>
 </template>
