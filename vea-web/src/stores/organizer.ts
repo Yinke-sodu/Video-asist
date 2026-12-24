@@ -167,8 +167,11 @@ export const useOrganizerStore = defineStore('organizer', () => {
     query.value = value
   }
 
+  /** 视图三态循环：网格 → 列表 → 自适应 */
   function toggleView() {
-    viewMode.value = viewMode.value === 'list' ? 'grid' : 'list'
+    const order: ViewMode[] = ['grid', 'list', 'adaptive']
+    const next = (order.indexOf(viewMode.value) + 1) % order.length
+    viewMode.value = order[next]
   }
 
   function toggleReverse() {

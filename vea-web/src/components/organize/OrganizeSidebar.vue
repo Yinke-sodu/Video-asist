@@ -12,7 +12,7 @@ import { useOrganizerStore } from '@/stores/organizer'
 const organizer = useOrganizerStore()
 const library = useLibraryStore()
 
-/** 层级配置弹窗：标题或右侧设置同时打开 */
+/** 层级配置弹窗：由右侧设置按钮打开 */
 const levelsOpen = ref(false)
 
 /** 智能目录树是否展开（纯展示状态，不下沉到 store） */
@@ -35,7 +35,7 @@ const dirOpen = ref(true)
 
     <!-- 智能目录标题行：按设计稿为 42px 卡片行（文字 + 实心箭头 + 右侧设置） -->
     <div class="section-head">
-      <button class="section-title" @click="levelsOpen = true">智能目录</button>
+      <button class="section-title" @click="treeOpen = !treeOpen">智能目录</button>
       <button
         class="tree-caret"
         :class="{ open: treeOpen }"
@@ -52,19 +52,19 @@ const dirOpen = ref(true)
     </div>
     <SmartDirectoryTree v-show="treeOpen" />
 
-    <div class="group">
+    <div class="group" @click="dirOpen = !dirOpen">
       文件目录
       <button
         class="tree-caret"
         :title="dirOpen ? '收起文件目录' : '展开文件目录'"
         :aria-label="dirOpen ? '收起文件目录' : '展开文件目录'"
         :aria-expanded="dirOpen"
-        @click="dirOpen = !dirOpen"
+        @click.stop="dirOpen = !dirOpen"
       >
         <AppIcon :name="dirOpen ? 'ChevronDown' : 'ChevronRight'" />
       </button>
     </div>
-    <FileDirectoryList v-show="dirOpen" />
+    <FileDirectoryList v-if="dirOpen" />
 
     <LevelConfigDialog v-model:open="levelsOpen" />
   </aside>

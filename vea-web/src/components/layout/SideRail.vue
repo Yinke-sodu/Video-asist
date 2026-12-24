@@ -7,7 +7,7 @@ import SideNavItem from './SideNavItem.vue'
 
 <template>
   <div class="rail">
-    <strong>VEA</strong>
+    <strong><img class="rail-logo" src="@/assets/logo.webp" alt="VEA" /></strong>
     <nav aria-label="主导航">
       <SideNavItem v-for="item in NAV_ITEMS" :key="item.path" :item="item" />
     </nav>

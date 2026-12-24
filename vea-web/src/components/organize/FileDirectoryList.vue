@@ -24,7 +24,7 @@ function onClickRoot() {
 
 <template>
   <AppButton
-    icon="FolderClosed"
+    :icon="open ? 'FolderOpen' : 'FolderClosed'"
     :title="library.workspace"
     :class="{ on: organizer.mode === 'disk' && !organizer.trailPath }"
     @click="onClickRoot"

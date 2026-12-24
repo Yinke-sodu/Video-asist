@@ -5,12 +5,10 @@ import BrowserToolbar from './BrowserToolbar.vue'
 import FileBreadcrumb from './FileBreadcrumb.vue'
 import FileCard from './FileCard.vue'
 import FolderGroup from './FolderGroup.vue'
-import SyncToNasDialog from './dialogs/SyncToNasDialog.vue'
 import { useOrganizerStore } from '@/stores/organizer'
 
 /** 中栏：工具栏 + 画廊（文件夹分组 + 文件网格/列表） */
 const organizer = useOrganizerStore()
-const syncOpen = ref(false)
 
 /** 画廊容器：用于测量可用宽度，计算缩放后的网格列数 */
 const galleryRef = ref<HTMLElement | null>(null)
@@ -158,14 +156,17 @@ function onClickCapture(event: MouseEvent) {
 
 <template>
   <article>
-    <BrowserToolbar @open-sync="syncOpen = true" />
+    <BrowserToolbar />
 
     <div id="gallery" ref="galleryRef" class="pad" :style="{ '--cols': gridColumns }" @click="onGalleryClick">
       <FileBreadcrumb />
 
       <template v-if="organizer.gallery.folders.length">
         <p>{{ organizer.gallery.groupLabel }} · {{ organizer.gallery.folders.length }}</p>
-        <div class="grid" :class="{ list: organizer.viewMode === 'list' }">
+        <div
+          class="grid"
+          :class="{ list: organizer.viewMode === 'list', adaptive: organizer.viewMode === 'adaptive' }"
+        >
           <FolderGroup
             v-for="folder in organizer.gallery.folders"
             :key="folder.key"
@@ -179,7 +180,11 @@ function onClickCapture(event: MouseEvent) {
       <div
         ref="filesGrid"
         class="grid"
-        :class="{ list: organizer.viewMode === 'list', selecting: marqueeRect }"
+        :class="{
+          list: organizer.viewMode === 'list',
+          adaptive: organizer.viewMode === 'adaptive',
+          selecting: marqueeRect,
+        }"
         @pointerdown.capture="onPointerDown"
         @pointermove.capture="onPointerMove"
         @pointerup="onPointerUp"
@@ -191,14 +196,13 @@ function onClickCapture(event: MouseEvent) {
           :key="file.id"
           :file="file"
           :selected="isSelected(file.id)"
+          :adaptive="organizer.viewMode === 'adaptive'"
           @select="onSelect(file.id, $event)"
         />
       </div>
 
       <EmptyState v-if="!organizer.gallery.files.length">未找到文件，请修改搜索词</EmptyState>
     </div>
-
-    <SyncToNasDialog v-model:open="syncOpen" />
 
     <Teleport to="body">
       <div

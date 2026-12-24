@@ -11,7 +11,7 @@ import type { VideoFile } from '@/types'
  * 默认静止在首帧；悬停自动播放，横向移动鼠标或按住拖动按位置预览进度
  * （停手 0.4s 后继续播放），移出暂停并复位；没有可用视频或加载失败时回退到 Canvas 生成的示意帧。
  */
-const props = defineProps<{ file: VideoFile; selected: boolean }>()
+const props = defineProps<{ file: VideoFile; selected: boolean; adaptive?: boolean }>()
 const emit = defineEmits<{ select: [event: MouseEvent] }>()
 
 const lightbox = useLightboxStore()
@@ -21,6 +21,11 @@ const video = ref<HTMLVideoElement | null>(null)
 const videoBroken = ref(false)
 /** 用真实视频时长覆盖 mock 时长，让角标与素材一致 */
 const realDurationSec = ref<number | null>(null)
+/** 真实视频宽高比：自适应布局下缩略图按原始比例显示，不裁切 */
+const naturalAspect = ref<number | null>(null)
+const thumbStyle = computed(() =>
+  props.adaptive && naturalAspect.value ? { aspectRatio: String(naturalAspect.value) } : undefined,
+)
 /** 是否处于悬停预览中（角标显示当前进度而非总时长） */
 const previewing = ref(false)
 /** 预览中的当前进度（秒），驱动角标数字与底部进度条 */
@@ -170,6 +175,7 @@ function onCardClick(event: MouseEvent) {
 function readDuration(event: Event) {
   const el = event.target as HTMLVideoElement
   if (Number.isFinite(el.duration) && el.duration > 0) realDurationSec.value = el.duration
+  if (el.videoWidth > 0 && el.videoHeight > 0) naturalAspect.value = el.videoWidth / el.videoHeight
 }
 
 /** 双击：全屏播放（单击仍然是选中） */
@@ -190,6 +196,7 @@ function openFullscreen() {
     <div
       v-if="showVideo"
       class="thumb thumb-scrub"
+      :style="thumbStyle"
       :class="{ dragging }"
       @pointerenter="onPointerEnter"
       @pointermove="onPointerMove"

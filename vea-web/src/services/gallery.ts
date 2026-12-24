@@ -25,7 +25,7 @@ export function buildGallery(
   const folders = dimension
     ? unique(rows.map((file) => dimensionValue(file, dimension))).map((key) => {
         const group = rows.filter((file) => dimensionValue(file, dimension) === key)
-        return { key, count: group.length, covers: group.slice(0, 2).map((file) => file.coverUrl) }
+        return { key, count: group.length, covers: group.slice(0, 4).map((file) => file.coverUrl) }
       })
     : []
 

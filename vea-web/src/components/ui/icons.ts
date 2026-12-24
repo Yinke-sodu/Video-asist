@@ -59,6 +59,18 @@ export const ICONS: Record<string, IconDefinition> = {
     className: "lucide lucide-list",
     inner: "<path d=\"M3 5h.01\"></path><path d=\"M3 12h.01\"></path><path d=\"M3 19h.01\"></path><path d=\"M8 5h13\"></path><path d=\"M8 12h13\"></path><path d=\"M8 19h13\"></path>",
   },
+  LayoutGrid: {
+    className: "lucide lucide-layout-grid",
+    inner: "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"></rect><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"></rect>",
+  },
+  Search: {
+    className: "lucide lucide-search",
+    inner: "<path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle>",
+  },
+  ArrowDownNarrowWide: {
+    className: "lucide lucide-arrow-down-narrow-wide",
+    inner: "<path d=\"m3 16 4 4 4-4\"></path><path d=\"M7 20V4\"></path><path d=\"M11 4h4\"></path><path d=\"M11 8h7\"></path><path d=\"M11 12h10\"></path>",
+  },
   ChevronRight: {
     className: "lucide lucide-chevron-right",
     inner: "<path d=\"m9 18 6-6-6-6\"></path>",

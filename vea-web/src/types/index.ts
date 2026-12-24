@@ -97,7 +97,7 @@ export type SyncMode = 'copy' | 'move'
 
 export type BrowserMode = 'smart' | 'disk'
 
-export type ViewMode = 'grid' | 'list'
+export type ViewMode = 'grid' | 'list' | 'adaptive'
 
 export interface ToolConfig {
   key: 'davinci' | 'capcut'

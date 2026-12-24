@@ -19,7 +19,7 @@ const sortedFiles = computed(() =>
 </script>
 
 <template>
-  <aside>
+  <aside class="material-panel">
     <div class="split">
       <h3>素材列表 · {{ selection.chosenCount }}</h3>
       <AppButton icon="Plus" title="前往智能整理" @click="router.push('/organize')" />

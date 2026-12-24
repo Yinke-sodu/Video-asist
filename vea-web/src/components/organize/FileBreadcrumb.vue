@@ -9,7 +9,7 @@ const organizer = useOrganizerStore()
 
 <template>
   <div class="row crumb">
-    <AppButton icon="FolderTree" :label="organizer.rootLabel" @click="organizer.visit([])" />
+    <AppButton icon="FileVideoCamera" :label="organizer.rootLabel" @click="organizer.visit([])" />
     <template v-for="(key, index) in organizer.trail" :key="`${key}-${index}`">
       <AppIcon name="ChevronRight" />
       <AppButton

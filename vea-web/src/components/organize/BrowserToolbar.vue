@@ -2,11 +2,24 @@
 import AppButton from '@/components/ui/AppButton.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import { vTip } from '@/directives/tooltip'
+import { computed } from 'vue'
 import { useOrganizerStore } from '@/stores/organizer'
+import type { ViewMode } from '@/types'
 
-/** 画廊工具栏：视图切换 / 排序 / 搜索 / 同步入口 */
+/** 画廊工具栏：视图切换 / 排序 / 搜索 */
 const organizer = useOrganizerStore()
-const emit = defineEmits<{ openSync: [] }>()
+
+/** 视图三态切换按钮对应的下一视图名称与图标 */
+const VIEW_META: Record<ViewMode, { label: string; icon: string }> = {
+  grid: { label: '网格', icon: 'Grid2X2' },
+  list: { label: '列表', icon: 'List' },
+  adaptive: { label: '自适应', icon: 'LayoutGrid' },
+}
+const nextView = computed<ViewMode>(() => {
+  if (organizer.viewMode === 'grid') return 'list'
+  if (organizer.viewMode === 'list') return 'adaptive'
+  return 'grid'
+})
 
 function onSearch(event: Event) {
   organizer.setQuery((event.target as HTMLInputElement).value)
@@ -18,7 +31,7 @@ function onZoomInput(event: Event) {
 </script>
 
 <template>
-  <div class="bar">
+  <div class="bar browser-bar">
     <!-- 左侧：缩放控件（减号按钮 + 滑块 + 加号），用于缩小 / 放大文件卡尺寸 -->
     <div class="zoom" role="group" aria-label="文件尺寸">
       <button
@@ -58,31 +71,28 @@ function onZoomInput(event: Event) {
     <!-- 视图切换与排序只保留图标，文字仅作为无障碍名称与悬浮气泡文案 -->
     <AppButton
       class="icon-btn"
-      :icon="organizer.viewMode === 'list' ? 'Grid2X2' : 'List'"
-      :title="organizer.viewMode === 'list' ? '网格' : '列表'"
-      :tip="organizer.viewMode === 'list' ? '网格' : '列表'"
+      :icon="VIEW_META[nextView].icon"
+      :title="VIEW_META[nextView].label"
+      :tip="VIEW_META[nextView].label"
       @click="organizer.toggleView()"
     />
     <AppButton
       class="icon-btn"
-      icon="SlidersHorizontal"
+      :class="{ flip: organizer.reverse }"
+      icon="ArrowDownNarrowWide"
       :title="organizer.reverse ? '倒序' : '正序'"
       :tip="organizer.reverse ? '倒序' : '正序'"
       @click="organizer.toggleReverse()"
     />
-    <input
-      class="search"
-      type="search"
-      placeholder="搜索文件名"
-      :value="organizer.query"
-      @input="onSearch"
-    />
-    <AppButton
-      v-if="organizer.mode === 'smart'"
-      icon="HardDrive"
-      label="同步到 NAS"
-      class="primary"
-      @click="emit('openSync')"
-    />
+    <span class="search-wrap">
+      <AppIcon name="Search" />
+      <input
+        class="search"
+        type="search"
+        placeholder="搜索文件名"
+        :value="organizer.query"
+        @input="onSearch"
+      />
+    </span>
   </div>
 </template>
