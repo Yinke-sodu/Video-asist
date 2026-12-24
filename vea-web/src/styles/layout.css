@@ -1,0 +1,15 @@
+/* 布局覆盖层：原型中第二段 <style>，必须在 base/components 之后加载以保证层叠结果一致。 */
+body{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);min-width:1120px;min-height:640px;height:100vh}
+header{grid-column:2;margin:6px 6px 0 0;height:52px}
+header small{margin-left:auto}
+main{grid-column:2;height:auto;min-height:0;margin:4px 6px 6px 0}
+.rail{grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px}
+.rail strong{height:52px;display:grid;place-items:center;letter-spacing:1.5px;font-size:17px}
+nav{flex-direction:column;width:100%;height:auto;margin:0;gap:6px}
+nav button{flex-direction:column;width:100%;height:74px;padding:0;border:0;border-radius:9px;gap:6px;font-size:13px;color:#babac2;position:relative}
+nav svg{width:22px;height:22px}
+nav button.active{background:#19283f;color:#76afff}
+nav button.active:before{content:"";position:absolute;left:0;width:3px;height:34px;border-radius:3px;background:#368bff}
+.crumb{flex-wrap:wrap;gap:3px}
+.crumb button{font-size:13px}
+aside button{padding:7px 6px;font-size:13px}

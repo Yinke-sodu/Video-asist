@@ -1,0 +1,89 @@
+/* 组件层：按钮变体、卡片、画廊、面板、播放器、会话、设置、弹窗、提示。 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(148px,11.5vw,210px)),1fr));gap:12px;padding:6px 0 20px}
+.item{background:#2c2c30;display:block;overflow:hidden;border-radius:9px;text-align:left;padding:0;width:100%;border:1px solid #37373b;position:relative}
+.selected{outline:2px solid var(--b);outline-offset:-1px}
+.thumb{aspect-ratio:1.65;background-size:cover;background-position:center;position:relative}
+.thumb-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.thumb-scrub{cursor:ew-resize}
+/* 中栏工具栏的搜索框：固定较窄宽度，右侧用 .grow 占位保持同步按钮贴右 */
+.bar .search{flex:0 0 auto;width:clamp(140px,18vw,200px)}
+/* 浅蓝实心按钮：详情栏「选作素材」，比主按钮弱一档 */
+.light{background:#93aecf;color:#0d1826}
+.light:hover{background:#a5bedb;color:#0d1826}
+/* 双击文件卡后的全屏播放浮层 */
+.lightbox{position:fixed;inset:0;z-index:60;background:#000000e6;display:grid;place-items:center;padding:40px}
+.lightbox-video{max-width:100%;max-height:100%;border-radius:8px;background:#000}
+.lightbox-exit{position:absolute;top:18px;right:18px;width:36px;height:36px;padding:0;margin:0;
+  border:1px solid #ffffff33;border-radius:50%;background:#000000a6;color:#fff;
+  display:grid;place-items:center;cursor:pointer}
+.lightbox-exit:hover{background:#ffffff1f;color:#fff}
+.time{position:absolute;right:7px;bottom:6px;background:#08090aab;color:white;font-size:11px;padding:1px 5px;border-radius:4px;font-variant-numeric:tabular-nums}
+.caption{padding:9px 11px;overflow:hidden;text-overflow:ellipsis}
+.caption small{display:block;margin-top:3px}
+.folder{margin-top:9px;overflow:visible;background:#303035}
+.folder:before{content:"";position:absolute;top:-8px;left:0;height:12px;width:48%;background:#35353a;clip-path:polygon(0 0,80% 0,100% 100%,0 100%);border-radius:7px 0 0}
+.covers{display:grid;grid-template-columns:2fr 1fr;gap:3px;padding:6px 6px 0;height:95px}
+.covers div{background-size:cover;background-position:center;border-radius:5px}
+.list{grid-template-columns:1fr;gap:6px}
+.list .item{display:flex;align-items:center;justify-content:flex-start}
+.list .thumb,.list .covers{width:96px;height:56px;padding:0}
+.list .folder:before{display:none}
+.list .folder{margin:0}
+.panel{background:#29292d;border:1px solid #343439;border-radius:9px;padding:15px;margin:12px 0}
+/* 新增：详情栏分区用分割线，不再使用卡片外观 */
+.panel.divider{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0;margin:0}
+.panel.divider:last-child{border-bottom:0}
+.panel .split{margin:10px 0;gap:12px}
+.panel .split span:last-child{text-align:right;overflow-wrap:anywhere}
+.panel p,p{color:#bdbdc6;line-height:1.8;font-size:13px}
+.cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:7px;background:#26262a}
+input,textarea,select{background:#19191c;border:1px solid #414147;outline-color:var(--b);accent-color:var(--b)}
+input[type=range]{padding:0;margin:0;width:100%}
+.wide{width:100%}
+.stack{display:flex;flex-direction:column}
+.chat{padding:24px;overflow:auto}
+.msg{margin:12px 0 22px;max-width:93%;white-space:pre-line}
+.me{margin-left:auto;background:#303c52;padding:12px 16px;border-radius:12px;width:fit-content}
+.composer{margin:16px;background:#2b2b30;padding:10px;border:1px solid #45454c;border-radius:12px}
+textarea{resize:none;border:none;background:transparent}
+.mini{width:68px;height:45px;flex:none;border-radius:5px;background-size:cover}
+.candidate{padding:9px 0;border-bottom:1px solid var(--line)}
+.candidate button{padding:4px}
+.settings{grid-column:1/-1;padding:24px}
+.form{max-width:760px;margin:auto}
+.form input:not([type=range]),.form select{width:54%}
+.form .panel{padding:18px 24px;margin:18px 0}
+.form h3{font-size:15px}
+.form .split{margin:15px 0}
+dialog{width:600px;max-height:85vh;background:#242428;color:white;padding:22px;border:1px solid #46464c;border-radius:14px;box-shadow:0 24px 90px #0009}
+dialog::backdrop{background:#0009}
+dialog p{margin:9px 0}
+dialog .wide{margin-top:9px;justify-content:flex-start}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:9px;background:#38506d;z-index:5}
+#toast:empty{display:none}
+.tag{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.crumb{margin-bottom:12px}
+.crumb button{padding:4px}
+.mark{color:#7db7ff}
+.empty{padding:48px 10px;text-align:center;color:#adadb5}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.selectedText{color:#86baff}
+
+/* 智能目录标题行：按设计稿 sidebar-item 的尺寸与排版（280×42，内边距 10/12，
+   块间距 12，文字 14px/20 #9096A2，实心箭头 8×14 与文字间距 2）；
+   底色按需求改为透明，不使用卡片背景 */
+.section-head{display:flex;align-items:center;gap:12px;height:42px;padding:10px 12px;
+  background:transparent;border-radius:4px;margin:2px 0}
+.section-head .section-title{flex:0 0 auto;width:auto;margin:0;padding:0;border:0;background:transparent;
+  font-size:14px;line-height:20px;font-weight:400;color:#9096a2}
+.section-head .section-title:hover{background:transparent;color:#c8ccd4}
+.tree-caret{flex:0 0 auto;width:14px;height:14px;margin:0;padding:0;border:0;background:transparent;
+  display:grid;place-items:center;color:#9096a2;cursor:pointer}
+.tree-caret:hover{background:transparent;color:#c8ccd4}
+.tree-caret .solid-caret{display:block;width:6px;height:10px;transition:transform .16s ease}
+.tree-caret.open .solid-caret{transform:rotate(90deg)}
+.section-head .section-action{margin:0 0 0 auto;width:20px;height:20px;flex:0 0 auto;padding:0;border:0;
+  border-radius:4px;background:transparent;display:grid;place-items:center;color:#9096a2}
+.section-head .section-action:hover{background:#37373c;color:white}
+/* 整理页左栏分组标题（文件目录 / 整理范围）与「智能目录」标题统一为 14px/20 */
+.organize-sidebar .group{font-size:14px;line-height:20px}
