@@ -108,7 +108,8 @@ textarea{resize:none;border:none;background:transparent}
 #toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:9px;background:#38506d;z-index:5}
 #toast:empty{display:none}
 .tag{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.crumb{margin-bottom:12px}
+/* 面包屑按钮自带 4px 内边距，向左偏移使路径文字与下方「文件 · N」等文案左对齐 */
+.crumb{margin-bottom:12px;margin-left:-4px}
 .crumb button{padding:4px}
 .mark{color:#7db7ff}
 .empty{padding:48px 10px;text-align:center;color:#adadb5}
