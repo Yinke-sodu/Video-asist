@@ -187,7 +187,6 @@ main.edit-layout > *{min-width:0;min-height:0}
 .edit-material .material-layout-btn{width:32px;height:32px;padding:0;margin:0;border-radius:8px;flex:none;
   background:transparent;color:#b2b2b4;display:grid;place-items:center;justify-content:center}
 .edit-material .material-layout-btn:hover{background:#37373c;color:#fff}
-.edit-material .material-layout-btn.active{background:#37373c;color:#fff}
 /* 导出行布局：与右侧导出列表一致（缩略图 + 文件名 + 右侧加号按钮） */
 .edit-material-list.view-export{display:flex;flex-direction:column;gap:12px}
 .edit-material-list.view-export .material-row{flex-direction:row;align-items:center;gap:8px;height:53px;position:relative;

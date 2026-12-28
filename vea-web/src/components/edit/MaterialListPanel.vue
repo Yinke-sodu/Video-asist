@@ -16,8 +16,8 @@ const app = useAppStore()
 
 /** 素材列表视图两态按钮：列表 ↔ 导出行 */
 const MATERIAL_VIEW_META: Record<MaterialView, { label: string; icon: string }> = {
-  list: { label: '列表', icon: 'List' },
-  export: { label: '导出行', icon: 'SquareBottomDashedScissors' },
+  list: { label: '列表', icon: 'SquareBottomDashedScissors' },
+  export: { label: '导出行', icon: 'List' },
 }
 const nextMaterialView = computed<MaterialView>(() =>
   editor.materialView === 'list' ? 'export' : 'list',
@@ -65,7 +65,6 @@ function onAdd(file: VideoFile) {
       <AppButton
         type="button"
         class="icon-btn material-layout-btn"
-        :class="{ active: editor.materialView === 'export' }"
         :icon="MATERIAL_VIEW_META[editor.materialView].icon"
         :title="`切换为${MATERIAL_VIEW_META[nextMaterialView].label}`"
         :tip="`切换为${MATERIAL_VIEW_META[nextMaterialView].label}`"
