@@ -23,6 +23,7 @@ const emit = defineEmits<{
   range: [range: { start: number; end: number }]
   seek: [time: number]
   add: []
+  remove: []
 }>()
 
 const video = ref<HTMLVideoElement | null>(null)
@@ -321,14 +322,14 @@ function onOverlayClick(event: MouseEvent) {
       <small v-if="row" class="material-row-time">{{ formatTime(file.durationSec) }}</small>
     </span>
     <span
-      v-tip="'导出视频片段'"
+      v-tip="'删除素材'"
       class="material-row-add"
       role="button"
-      aria-label="导出视频片段"
+      aria-label="删除素材"
       @pointerdown.stop
-      @click.stop="emit('add')"
+      @click.stop="emit('remove')"
     >
-      <AppIcon name="Plus" />
+      <AppIcon name="Trash2" />
     </span>
   </button>
 </template>

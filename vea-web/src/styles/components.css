@@ -183,10 +183,13 @@ main.edit-layout > *{min-width:0;min-height:0}
 .edit-material{display:flex;flex-direction:column;background:#202023;border-radius:10px;padding:19px 0 0 10px;overflow:hidden}
 .edit-material-head{display:flex;align-items:center;justify-content:space-between;height:32px;margin:0 14px 12px 0;flex:none}
 .edit-material-head h3{font-size:16px;line-height:22px;font-weight:500;color:#ededf1;white-space:nowrap}
+/* 素材列表标题右侧操作按钮组 */
+.edit-material-actions{display:flex;align-items:center;gap:4px;flex:none}
 /* 素材列表布局切换按钮：与画廊工具栏图标按钮一致的 40×40 正方形悬浮底色块 */
-.edit-material .material-layout-btn{width:32px;height:32px;padding:0;margin:0;border-radius:8px;flex:none;
+.edit-material .material-layout-btn,.edit-material .material-clear-btn{width:32px;height:32px;padding:0;margin:0;border-radius:8px;flex:none;
   background:transparent;color:#b2b2b4;display:grid;place-items:center;justify-content:center}
-.edit-material .material-layout-btn:hover{background:#37373c;color:#fff}
+.edit-material .material-layout-btn:hover,.edit-material .material-clear-btn:hover:not(:disabled){background:#37373c;color:#fff}
+.edit-material .material-clear-btn:disabled{opacity:.42}
 /* 导出行布局：与右侧导出列表一致（缩略图 + 文件名 + 右侧加号按钮） */
 .edit-material-list.view-export{display:flex;flex-direction:column;gap:12px}
 .edit-material-list.view-export .material-row{flex-direction:row;align-items:center;gap:8px;height:53px;position:relative;
@@ -206,7 +209,8 @@ main.edit-layout > *{min-width:0;min-height:0}
   place-items:center;cursor:pointer}
 .material-row-add:hover{background:#37373c;color:#fff}
 .material-row-add svg{width:17px;height:17px}
-.edit-material-list.view-export .material-row-add{display:grid}
+.edit-material-list.view-export .material-row:hover .material-row-add,
+.edit-material-list.view-export .material-row.checked .material-row-add{display:grid}
 .edit-material .edit-material-add{width:22px;height:22px;padding:0;margin:0;border-radius:4px;flex:none;
   display:grid;place-items:center;justify-content:center;text-align:center;background:transparent;color:#fff}
 .edit-material .edit-material-add:hover{background:#37373c;color:#fff}

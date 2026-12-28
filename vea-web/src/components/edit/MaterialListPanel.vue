@@ -56,20 +56,48 @@ function onAdd(file: VideoFile) {
   editor.addClip(file.id, startSec, endSec)
   app.showToast(`已导入 ${file.name} 到导出列表`)
 }
+
+function onClearAll() {
+  if (!library.files.length) return
+  library.clearFiles()
+  selection.clear()
+  editor.setSelectedPreview(null)
+  editor.setHoverFile(null)
+  app.showToast('已清空素材列表')
+}
+
+function onRemove(file: VideoFile) {
+  library.removeFile(file.id)
+  selection.set(selection.chosenIds.filter((id) => id !== file.id))
+  if (editor.selectedPreviewId === file.id) editor.setSelectedPreview(null)
+  if (editor.hoverFileId === file.id) editor.setHoverFile(null)
+  app.showToast(`已删除 ${file.name}`)
+}
 </script>
 
 <template>
   <aside class="edit-material">
     <div class="edit-material-head">
       <h3>素材列表 · {{ library.files.length }}</h3>
-      <AppButton
-        type="button"
-        class="icon-btn material-layout-btn"
-        :icon="MATERIAL_VIEW_META[editor.materialView].icon"
-        :title="`切换为${MATERIAL_VIEW_META[nextMaterialView].label}`"
-        :tip="`切换为${MATERIAL_VIEW_META[nextMaterialView].label}`"
-        @click="onToggleLayout"
-      />
+      <div class="edit-material-actions">
+        <AppButton
+          type="button"
+          class="icon-btn material-layout-btn"
+          :icon="MATERIAL_VIEW_META[editor.materialView].icon"
+          :title="`切换为${MATERIAL_VIEW_META[nextMaterialView].label}`"
+          :tip="`切换为${MATERIAL_VIEW_META[nextMaterialView].label}`"
+          @click="onToggleLayout"
+        />
+        <AppButton
+          type="button"
+          class="icon-btn material-clear-btn"
+          icon="Trash2"
+          title="清空全部"
+          tip="清空全部"
+          :disabled="!library.files.length"
+          @click="onClearAll"
+        />
+      </div>
     </div>
     <div class="edit-material-list" :class="`view-${editor.materialView}`">
       <MaterialRow
@@ -85,6 +113,7 @@ function onAdd(file: VideoFile) {
         @range="editor.setRange(file.id, $event.start, $event.end)"
         @seek="onSeek(file, $event)"
         @add="onAdd(file)"
+        @remove="onRemove(file)"
       />
     </div>
   </aside>

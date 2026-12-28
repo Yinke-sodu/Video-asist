@@ -29,5 +29,10 @@ export const useSelectionStore = defineStore('selection', () => {
     chosenIds.value = [...new Set(ids)]
   }
 
-  return { chosenIds, chosenCount, has, toggle, add, set }
+  /** 清空全部选中状态 */
+  function clear() {
+    chosenIds.value = []
+  }
+
+  return { chosenIds, chosenCount, has, toggle, add, set, clear }
 })

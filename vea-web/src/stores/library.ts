@@ -19,5 +19,15 @@ export const useLibraryStore = defineStore('library', () => {
     return files.value.filter((file) => file.dir === dir).length
   }
 
-  return { workspace, files, directories, totalCount, countByDirectory }
+  /** 清空当前素材列表 */
+  function clearFiles() {
+    files.value = []
+  }
+
+  /** 从素材列表移除指定素材 */
+  function removeFile(id: string) {
+    files.value = files.value.filter((file) => file.id !== id)
+  }
+
+  return { workspace, files, directories, totalCount, countByDirectory, clearFiles, removeFile }
 })
