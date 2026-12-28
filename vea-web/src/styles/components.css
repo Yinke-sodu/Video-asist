@@ -181,8 +181,33 @@ main.edit-layout > *{min-width:0;min-height:0}
 
 /* 左栏：素材列表 */
 .edit-material{display:flex;flex-direction:column;background:#202023;border-radius:10px;padding:19px 0 0 10px;overflow:hidden}
-.edit-material-head{display:flex;align-items:center;justify-content:space-between;height:22px;margin:0 14px 17px 0;flex:none}
+.edit-material-head{display:flex;align-items:center;justify-content:space-between;height:32px;margin:0 14px 12px 0;flex:none}
 .edit-material-head h3{font-size:16px;line-height:22px;font-weight:500;color:#ededf1;white-space:nowrap}
+/* 素材列表布局切换按钮：与画廊工具栏图标按钮一致的 40×40 正方形悬浮底色块 */
+.edit-material .material-layout-btn{width:32px;height:32px;padding:0;margin:0;border-radius:8px;flex:none;
+  background:transparent;color:#b2b2b4;display:grid;place-items:center;justify-content:center}
+.edit-material .material-layout-btn:hover{background:#37373c;color:#fff}
+.edit-material .material-layout-btn.active{background:#37373c;color:#fff}
+/* 导出行布局：与右侧导出列表一致（缩略图 + 文件名 + 右侧加号按钮） */
+.edit-material-list.view-export{display:flex;flex-direction:column;gap:12px}
+.edit-material-list.view-export .material-row{flex-direction:row;align-items:center;gap:8px;height:53px;position:relative;
+  margin:0 -4px;padding:0 4px;width:calc(100% + 8px);border-radius:8px}
+.edit-material-list.view-export .material-row.checked{background:#37373c}
+.edit-material-list.view-export .material-thumb{width:68px;height:45px;border-radius:5px}
+.material-row-text{display:contents}
+.edit-material-list.view-export .material-row-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1;min-width:0}
+.edit-material-list.view-export .material-name{align-self:flex-start;min-width:0;max-width:100%;font-family:Inter,"PingFang SC",sans-serif;font-size:14px;line-height:21px;
+  color:#cfcfd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.material-row-time{align-self:flex-start;margin-left:0;font-family:Inter,"PingFang SC",sans-serif;font-size:12px;line-height:19px;color:#aaaab3;text-align:left}
+.edit-material-list.view-export .material-select .material-handle{display:none}
+.edit-material-list.view-export .material-time{display:none}
+.edit-material-list.view-export .material-progress{width:3px;background:#fff;box-shadow:0 0 6px #00000099}
+.edit-material-list.view-export .material-select .material-add{display:none}
+.material-row-add{display:none;width:40px;height:40px;flex:none;border-radius:8px;color:#b2b2b4;
+  place-items:center;cursor:pointer}
+.material-row-add:hover{background:#37373c;color:#fff}
+.material-row-add svg{width:17px;height:17px}
+.edit-material-list.view-export .material-row-add{display:grid}
 .edit-material .edit-material-add{width:22px;height:22px;padding:0;margin:0;border-radius:4px;flex:none;
   display:grid;place-items:center;justify-content:center;text-align:center;background:transparent;color:#fff}
 .edit-material .edit-material-add:hover{background:#37373c;color:#fff}
@@ -205,7 +230,7 @@ main.edit-layout > *{min-width:0;min-height:0}
   border-radius:8px;overflow:hidden}
 .material-film i{flex:1;min-width:0;background-size:cover;background-position:center}
 /* 预览进度竖线：悬停播放/滑动时跟随当前进度移动 */
-.material-progress{position:absolute;top:0;bottom:0;width:2px;z-index:2;background:#fff;
+.material-progress{position:absolute;top:0;bottom:0;width:2px;z-index:5;background:#fff;
   transform:translateX(-1px);box-shadow:0 0 4px #00000066;pointer-events:none}
 /* 选中框：青色描边，可拖动调整选取的视频片段范围 */
 .material-select{position:absolute;top:0;bottom:0;z-index:3;box-sizing:border-box;

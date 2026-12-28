@@ -14,6 +14,8 @@ const props = defineProps<{
   hovered?: boolean
   /** 该素材已保存的选区范围（百分比），与预览区一一对应 */
   range?: { start: number; end: number }
+  /** 是否为导出行布局（仅首帧图片、无选区手柄、时长显示在标题下方） */
+  row?: boolean
 }>()
 const emit = defineEmits<{
   select: []
@@ -58,6 +60,11 @@ const progress = computed(() => {
   if (!duration || !Number.isFinite(duration) || duration <= 0) return 0
   return Math.min(100, Math.max(0, (previewTime.value / duration) * 100))
 })
+/** 导出行布局下进度竖线限制在选中框范围内，与底部预览一致 */
+const markerLeft = computed(() => {
+  if (!props.row) return progress.value
+  return rangeStart.value + (progress.value / 100) * (rangeEnd.value - rangeStart.value)
+})
 
 async function refreshFrames() {
   const url = props.file.videoUrl
@@ -85,6 +92,7 @@ watch([rangeStart, rangeEnd], () => {
 })
 
 function playPreview() {
+  if (props.row) return
   if (!props.file.videoUrl || videoBroken.value) return
   previewing.value = true
   video.value?.play().catch(() => {
@@ -104,6 +112,7 @@ function stopPreview() {
 
 /** 横向位置 → 播放进度（悬停/按住滑动时暂停播放，停手 0.4s 后继续播放） */
 function scrubPreview(event: PointerEvent) {
+  if (props.row) return
   const el = video.value
   const box = thumb.value?.getBoundingClientRect()
   if (!box || box.width <= 0) return
@@ -240,7 +249,7 @@ function onOverlayClick(event: MouseEvent) {
       @pointerleave="stopPreview"
     >
       <video
-        v-if="file.videoUrl && !videoBroken"
+        v-if="!row && file.videoUrl && !videoBroken"
         ref="video"
         class="material-video"
         :src="file.videoUrl"
@@ -254,7 +263,7 @@ function onOverlayClick(event: MouseEvent) {
         @error="videoBroken = true"
       />
       <!-- 多帧胶片：按时间均匀抽取不同画面横向拼接，类似剪映素材缩略图 -->
-      <span v-if="frames.length" class="material-film" aria-hidden="true">
+      <span v-if="!row && frames.length" class="material-film" aria-hidden="true">
         <i
           v-for="(frame, index) in frames"
           :key="index"
@@ -262,14 +271,14 @@ function onOverlayClick(event: MouseEvent) {
         />
       </span>
       <span
-        v-if="previewing"
+        v-if="!row && previewing"
         class="material-progress"
-        :style="{ left: `${progress}%` }"
+        :style="{ left: `${markerLeft}%` }"
         aria-hidden="true"
       />
       <!-- 选中框：可拖动整体移动或拖动左右手柄调整选区，表示选取视频的某一部分 -->
       <span
-        v-if="checked || hovered"
+        v-if="!row && (checked || hovered)"
         class="material-select"
         :style="{ left: `${rangeStart}%`, width: `${rangeEnd - rangeStart}%` }"
         @click="onOverlayClick"
@@ -278,20 +287,22 @@ function onOverlayClick(event: MouseEvent) {
         @pointerup="endScrub"
         @pointercancel="endScrub"
       >
-        <span
-          class="material-handle left"
-          @pointerdown="beginRangeDrag('left', $event)"
-          @pointermove="onOverlayMove"
-          @pointerup="endRangeDrag"
-          @pointercancel="endRangeDrag"
-        />
-        <span
-          class="material-handle right"
-          @pointerdown="beginRangeDrag('right', $event)"
-          @pointermove="onOverlayMove"
-          @pointerup="endRangeDrag"
-          @pointercancel="endRangeDrag"
-        />
+        <template v-if="!row">
+          <span
+            class="material-handle left"
+            @pointerdown="beginRangeDrag('left', $event)"
+            @pointermove="onOverlayMove"
+            @pointerup="endRangeDrag"
+            @pointercancel="endRangeDrag"
+          />
+          <span
+            class="material-handle right"
+            @pointerdown="beginRangeDrag('right', $event)"
+            @pointermove="onOverlayMove"
+            @pointerup="endRangeDrag"
+            @pointercancel="endRangeDrag"
+          />
+        </template>
         <span
           v-tip="'导出视频片段'"
           class="material-add"
@@ -303,8 +314,21 @@ function onOverlayClick(event: MouseEvent) {
           <AppIcon name="Plus" />
         </span>
       </span>
-      <span class="material-time">{{ formatTime(file.durationSec) }}</span>
+      <span v-if="!row" class="material-time">{{ formatTime(file.durationSec) }}</span>
     </span>
-    <span class="material-name">{{ file.name }}</span>
+    <span class="material-row-text">
+      <span class="material-name">{{ file.name }}</span>
+      <small v-if="row" class="material-row-time">{{ formatTime(file.durationSec) }}</small>
+    </span>
+    <span
+      v-tip="'导出视频片段'"
+      class="material-row-add"
+      role="button"
+      aria-label="导出视频片段"
+      @pointerdown.stop
+      @click.stop="emit('add')"
+    >
+      <AppIcon name="Plus" />
+    </span>
   </button>
 </template>

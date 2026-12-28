@@ -7,6 +7,9 @@ import { useAppStore } from '@/stores/app'
 import { useLibraryStore } from '@/stores/library'
 import { useSelectionStore } from '@/stores/selection'
 import type { ChatMessage, Clip, VideoFile } from '@/types'
+
+/** 素材列表布局：列表 / 导出行 */
+export type MaterialView = 'list' | 'export'
 import { moveItem } from '@/utils/array'
 
 let messageSeq = 0
@@ -127,6 +130,12 @@ export const useEditorStore = defineStore('editor', () => {
     playheadSec.value = clipStart(Math.max(0, nextIndex), clips.value)
   }
 
+  /** 左侧素材列表布局：列表 / 导出行两态循环 */
+  const materialView = ref<MaterialView>('list')
+  function toggleMaterialView() {
+    materialView.value = materialView.value === 'list' ? 'export' : 'list'
+  }
+
   /** 将预览中选中的视频片段导入导出列表 */
   function addClip(fileId: string, startSec: number, endSec: number) {
     const start = Math.max(0, startSec)
@@ -167,5 +176,7 @@ export const useEditorStore = defineStore('editor', () => {
     moveClipUp,
     removeClip,
     addClip,
+    materialView,
+    toggleMaterialView,
   }
 })
