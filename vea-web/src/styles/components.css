@@ -45,7 +45,7 @@
 .lightbox-exit:hover{background:#ffffff1f;color:#fff}
 .time{position:absolute;right:7px;bottom:6px;background:#08090aab;color:white;font-size:11px;padding:1px 5px;border-radius:4px;font-variant-numeric:tabular-nums}
 /* 已选中标签：位于缩略图右上角，点击「选作素材」后出现，蓝底白字 */
-.picked-tag{position:absolute;right:7px;top:6px;background:#368bff;color:#fff;font-size:11px;padding:1px 5px;border-radius:4px}
+.picked-tag{position:absolute;right:7px;top:6px;background:#3676f2;color:#fff;font-size:11px;padding:1px 5px;border-radius:4px}
 .caption{padding:9px 11px;overflow:hidden;text-overflow:ellipsis}
 .caption small{display:block;margin-top:3px}
 .folder{margin-top:9px;overflow:visible;background:#303035}
@@ -81,7 +81,7 @@ input[type=range]{padding:0;margin:0;width:100%}
 .stack{display:flex;flex-direction:column}
 .chat{padding:24px;overflow:auto}
 .msg{margin:12px 0 22px;max-width:93%;white-space:pre-line}
-.me{margin-left:auto;background:#303c52;padding:12px 16px;border-radius:12px;width:fit-content}
+.me{margin-left:auto;background:#1b3152;padding:12px 16px;border-radius:12px;width:fit-content}
 .composer{margin:16px;background:#2b2b30;padding:10px;border:1px solid #45454c;border-radius:12px}
 textarea{resize:none;border:none;background:transparent}
 .mini{width:68px;height:45px;flex:none;border-radius:5px;background-size:cover}
@@ -105,16 +105,16 @@ textarea{resize:none;border:none;background:transparent}
 .dialog .level-row > button{width:32px;height:32px;padding:0;margin:0;border-radius:6px;flex:none}
 /* 第一层没有上移按钮，用同宽占位保证各层下拉框长度一致 */
 .level-row .btn-placeholder{width:32px;height:32px;flex:none}
-#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:9px;background:#38506d;z-index:5}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:9px;background:#1b3152;z-index:5}
 #toast:empty{display:none}
 .tag{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 /* 面包屑按钮自带 4px 内边距，向左偏移使路径文字与下方「文件 · N」等文案左对齐 */
 .crumb{margin-bottom:12px;margin-left:-4px}
 .crumb button{padding:4px}
-.mark{color:#7db7ff}
+.mark{color:#3676f2}
 .empty{padding:48px 10px;text-align:center;color:#adadb5}
 .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.selectedText{color:#86baff}
+.selectedText{color:#3676f2}
 
 /* 智能目录标题行：按设计稿 sidebar-item 的尺寸与排版（280×42，内边距 10/12，
    块间距 12，文字 12px/20 #9096A2，实心箭头 8×14 与文字间距 2）；
@@ -144,7 +144,7 @@ textarea{resize:none;border:none;background:transparent}
 .select-menu button{width:100%;justify-content:flex-start;text-align:left;padding:7px 10px;
   border:0;border-radius:4px;background:transparent;color:#cfcfd6;font-size:14px}
 .select-menu button:hover{background:#37373c;color:white}
-.select-menu button.on{background:#19283f;color:#76afff}
+.select-menu button.on{background:#1b2a4a;color:#3676f2}
 .section-head .section-action{margin:0 0 0 auto;width:20px;height:20px;flex:0 0 auto;padding:0;border:0;
   border-radius:4px;background:transparent;display:grid;place-items:center;color:#9096a2}
 .section-head .section-action:hover{color:white}
@@ -156,7 +156,7 @@ textarea{resize:none;border:none;background:transparent}
 /* 框选多文件：拖动时卡片不响应悬停与点击，矩形浮层仅在框选期间出现 */
 .grid.selecting{user-select:none}
 .grid.selecting .item{pointer-events:none}
-.marquee{position:fixed;z-index:70;border:1px solid var(--b);background:#368bff26;border-radius:2px;pointer-events:none}
+.marquee{position:fixed;z-index:70;border:1px solid var(--b);background:#3676f226;border-radius:2px;pointer-events:none}
 /* 工具栏左侧缩放控件：减号 / 加号按钮 40×40（与图标按钮悬浮底色块一致），默认无底色，仅悬停时显示底色 */
 .bar .zoom{display:flex;align-items:center;gap:6px;flex:none}
 .bar .zoom .zoom-btn{width:40px;height:40px;padding:0;margin:0;border-radius:8px;flex:none;
@@ -173,3 +173,171 @@ textarea{resize:none;border:none;background:transparent}
   margin:0;border:0;border-radius:50%;background:#fff;cursor:pointer}
 .bar .zoom input.zoom-range::-moz-range-track{height:16px;background:transparent}
 .bar .zoom input.zoom-range::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+
+/* ============ 视频剪辑页（按 Figma 1440×900 设计稿） ============ */
+/* 三栏：素材列表 336 / 中栏 680 / 导出列表 350，栏间距 6 */
+main.edit-layout{grid-template-columns:336px minmax(0,1fr) 350px;gap:4px}
+main.edit-layout > *{min-width:0;min-height:0}
+
+/* 左栏：素材列表 */
+.edit-material{display:flex;flex-direction:column;background:#202023;border-radius:10px;padding:19px 0 0 10px;overflow:hidden}
+.edit-material-head{display:flex;align-items:center;justify-content:space-between;height:22px;margin:0 14px 17px 0;flex:none}
+.edit-material-head h3{font-size:16px;line-height:22px;font-weight:500;color:#ededf1;white-space:nowrap}
+.edit-material .edit-material-add{width:22px;height:22px;padding:0;margin:0;border-radius:4px;flex:none;
+  display:grid;place-items:center;justify-content:center;text-align:center;background:transparent;color:#fff}
+.edit-material .edit-material-add:hover{background:#37373c;color:#fff}
+/* 滚动条距面板右侧边框 4px，内容区保持 312px 宽 */
+.edit-material-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;
+  margin-right:4px;margin-left:-8px;padding:0 10px 12px 8px}
+.edit-material-list,.export-list{scrollbar-width:thin;scrollbar-color:#494950 transparent}
+.edit-material-list::-webkit-scrollbar,.export-list::-webkit-scrollbar{width:6px}
+.edit-material-list::-webkit-scrollbar-thumb,.export-list::-webkit-scrollbar-thumb{background:#494950;border-radius:3px}
+.edit-material .material-row{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;
+  width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;
+  text-align:left;white-space:normal;flex:none;cursor:pointer}
+.edit-material .material-row:hover{background:transparent;color:inherit}
+.material-thumb{position:relative;display:block;width:100%;height:52px;border-radius:8px;flex:none;
+  background-size:cover;background-position:center;overflow:visible}
+.material-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
+  border-radius:8px}
+/* 多帧胶片缩略图：不同时间点画面横向等分拼接 */
+.material-film{position:absolute;inset:0;z-index:1;display:flex;pointer-events:none;
+  border-radius:8px;overflow:hidden}
+.material-film i{flex:1;min-width:0;background-size:cover;background-position:center}
+/* 预览进度竖线：悬停播放/滑动时跟随当前进度移动 */
+.material-progress{position:absolute;top:0;bottom:0;width:2px;z-index:2;background:#fff;
+  transform:translateX(-1px);box-shadow:0 0 4px #00000066;pointer-events:none}
+/* 选中框：青色描边，可拖动调整选取的视频片段范围 */
+.material-select{position:absolute;top:0;bottom:0;z-index:3;box-sizing:border-box;
+  border:2px solid #3676f2;border-radius:8px;cursor:grab;touch-action:none}
+.material-select:active{cursor:grabbing}
+.material-handle{position:absolute;top:0;bottom:0;width:10px;cursor:grab;touch-action:none}
+.material-handle:active{cursor:grabbing}
+.material-handle.left{left:-12px}
+.material-handle.right{right:-12px}
+.material-handle::after{content:"";position:absolute;top:50%;width:4px;height:16px;
+  border-radius:2px;background:#3676f2;transform:translateY(-50%)}
+.material-handle.left::after{left:5px}
+.material-handle.right::after{left:auto;right:5px}
+.material-handle:hover::after,.material-handle:active::after{background:#fff}
+/* 选中框右下角的加号按钮：将所选片段导入导出列表 */
+.material-add{position:absolute;right:3px;bottom:3px;width:16px;height:16px;
+  border-radius:50%;background:#3676f2;color:#fff;display:grid;place-items:center;z-index:4;cursor:pointer}
+.material-add:hover{background:#4d88f4;color:#fff}
+.material-add svg{width:10px;height:10px}
+.material-time{position:absolute;right:10px;top:8px;z-index:4;font-size:12px;line-height:19px;color:#fff;
+  font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #00000080;pointer-events:none}
+.material-name{display:block;font-size:12px;line-height:16px;color:#9096a2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 中栏：预览 + 输入区 */
+.edit-center{display:grid;grid-template-rows:minmax(0,600fr) minmax(0,228fr);gap:4px}
+.edit-preview{display:flex;flex-direction:column;background:#202023;border-radius:12px;
+  padding:12px 15px 17px;overflow:hidden;min-height:0}
+.preview-head{display:flex;align-items:center;gap:8px;height:22px;flex:none}
+.preview-head h3{font-size:14px;line-height:22px;font-weight:500;color:#ededf1}
+.preview-head small{font-size:12px;line-height:19px;color:#aaaab3}
+.preview-stage{position:relative;flex:1;min-height:0;margin:17px 0 13px;overflow:hidden;background:#141416}
+.preview-stage video,.preview-stage img{display:block;width:100%;height:100%;object-fit:cover}
+.preview-empty{display:grid;place-items:center;height:100%;color:#adadb5;font-size:13px}
+.preview-play{width:20px;height:20px;padding:0;margin:0 8px 0 0;border:0;border-radius:0;
+  background:transparent;color:#8f8f8f;display:grid;place-items:center;justify-content:center;flex:none}
+.preview-play:hover{background:transparent;color:#fff}
+.preview-play svg{width:20px;height:20px}
+.preview-import{width:20px;height:20px;padding:0;margin:0 0 0 auto;border:0;border-radius:0;
+  background:transparent;color:#8f8f8f;display:grid;place-items:center;justify-content:center;flex:none}
+.preview-import:hover{background:transparent;color:#fff}
+.preview-import svg{width:20px;height:20px}
+/* 选区与进度条位于视频下方，宽度与视频对齐，直接复用素材选中框 span.material-select 样式 */
+.preview-scrub{position:relative;display:block;height:36px;flex:none;cursor:pointer;touch-action:none;user-select:none}
+.preview-scrub.dragging{cursor:ew-resize}
+/* 选区手柄层级高于白色播放竖线，扩大点击区域并显示可拖动光标 */
+.preview-scrub .material-select{z-index:auto}
+.preview-scrub .material-handle{width:14px;z-index:6;cursor:grab}
+.preview-scrub .material-handle:active{cursor:grabbing}
+.preview-scrub .material-handle::after{cursor:grab}
+.preview-scrub .material-handle:hover::after{background:#fff}
+/* 左右手柄的蓝色条放在选区矩形框外侧 */
+.preview-scrub .material-handle.left{left:-12px}
+.preview-scrub .material-handle.right{right:-12px}
+.preview-scrub .material-handle.left::after{left:5px;transform:translateY(-50%)}
+.preview-scrub .material-handle.right::after{left:auto;right:5px;transform:translateY(-50%)}
+/* 底部缩略图胶片：与素材列表一致的画面拼接 */
+.preview-film{position:absolute;inset:0;display:flex;overflow:hidden;border-radius:8px;
+  background-size:cover;background-position:center;pointer-events:none}
+.preview-film i{flex:1;min-width:0;background-size:cover;background-position:center}
+/* 播放位置白色竖线：可悬浮拖动调整视频进度 */
+.preview-playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;border-radius:1px;
+  cursor:ew-resize;z-index:5}
+.preview-playhead::before{content:'';position:absolute;top:0;bottom:0;left:-6px;width:14px}
+.preview-foot{position:relative;display:flex;align-items:center;height:20px;margin-top:19px;flex:none}
+.preview-time{font-family:Inter,"PingFang SC",sans-serif;font-size:12px;line-height:19px;
+  font-variant-numeric:tabular-nums}
+.preview-time.current{color:#3676f2}
+.preview-time.total{color:#9096a2}
+.preview-fullscreen{width:20px;height:20px;padding:0;margin:0 0 0 auto;border:0;border-radius:0;
+  background:transparent;color:#8f8f8f;display:grid;place-items:center;justify-content:center;flex:none}
+.preview-fullscreen:hover{background:transparent;color:#fff}
+.preview-fullscreen svg{width:20px;height:20px}
+
+/* 中栏底部：输入区 */
+.edit-composer{display:flex;flex-direction:column;background:#202023;border-radius:12px;
+  padding:16px;overflow:hidden;min-height:0}
+.edit-chat{display:flex;flex-direction:column;gap:6px;max-height:92px;overflow-y:auto;flex:none;
+  margin-bottom:10px;font-size:12px;line-height:18px;color:#bdbdc6}
+.edit-msg{padding:6px 10px;border-radius:8px;background:#2b2b30;white-space:pre-line;width:fit-content;max-width:92%}
+.edit-msg.me{align-self:flex-end;background:#1b3152;color:#ededf1}
+.composer-inner{display:flex;flex-direction:column;flex:1;min-height:0}
+.composer-refs{display:flex;gap:8px;flex:none}
+.ref-slot,.ref-add{width:64px;height:64px;border-radius:12px;background:#2b2b30;border:1px solid #45454c;flex:none}
+.ref-slot{position:relative;overflow:visible}
+.ref-slot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
+/* 素材卡片悬浮显示删除按钮：24×24 圆形按钮，圆心位于卡片右上角顶点 */
+.ref-slot .ref-delete{position:absolute;top:-12px;right:-12px;width:24px;height:24px;padding:0;margin:0;
+  border:0;border-radius:50%;background:#222528;color:#fff;display:grid;place-items:center;
+  justify-content:center;opacity:0;transition:opacity .15s;cursor:pointer;z-index:1}
+.ref-slot:hover .ref-delete,.ref-slot .ref-delete:focus-visible{opacity:1}
+.ref-slot .ref-delete:hover{background:#222528;color:#fff}
+.ref-slot .ref-delete svg{width:12px;height:12px;stroke-width:2}
+.composer-refs .ref-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:0;margin:0;color:#9096a2;font-size:12px;line-height:16px;text-align:center}
+.composer-refs .ref-add:hover{background:#2b2b30;border-color:#5d5c61;color:#cfcfd6}
+.composer-refs .ref-add svg{width:16px;height:16px}
+.composer-inner textarea{flex:1;min-height:0;width:100%;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;color:#ededf1;font-size:14px;line-height:22px;resize:none;outline:none}
+.composer-inner textarea::placeholder{color:#79797b}
+.composer-foot{display:flex;justify-content:space-between;align-items:center;height:32px;flex:none}
+.composer-suggestions{display:flex;align-items:center;gap:12px}
+.composer-inner .suggest-btn{display:flex;align-items:center;justify-content:center;height:32px;
+  padding:0 10px;margin:0;border:0;border-radius:6px;background:#3676f21a;color:#fff;font-size:14px;line-height:22px;flex:none}
+.composer-inner .suggest-btn:hover{background:#3676f226;color:#fff}
+.composer-inner .send-btn{display:flex;align-items:center;justify-content:center;gap:3px;width:73px;height:32px;
+  padding:3px 10px;margin:0;border:0;border-radius:6px;background:#3676f2;color:#fff;font-size:14px;line-height:22px;flex:none}
+.composer-inner .send-btn:hover{background:#3676f2;color:#fff;filter:brightness(1.1)}
+.composer-inner .send-btn svg{width:17px;height:17px}
+
+/* 右栏：导出列表 */
+.edit-export{display:flex;flex-direction:column;background:#202023;border-radius:10px;padding:20px 20px 0 10px;overflow:hidden}
+.export-head{display:flex;align-items:center;justify-content:space-between;height:32px;margin-bottom:18px;flex:none}
+.export-head h3{font-size:16px;line-height:22px;font-weight:500;color:#ededf1;white-space:nowrap}
+.edit-export .export-btn{display:flex;align-items:center;justify-content:center;gap:3px;width:73px;height:32px;
+  padding:3px 10px;margin:0;border:0;border-radius:6px;background:#3676f2;color:#fff;font-size:14px;line-height:22px;flex:none}
+.edit-export .export-btn:hover{background:#3676f2;color:#fff;filter:brightness(1.1)}
+.edit-export .export-btn:disabled{opacity:.42}
+.edit-export .export-btn svg{width:17px;height:17px}
+.export-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
+.export-row{display:flex;align-items:center;gap:12px;height:53px;padding:0;flex:none}
+.edit-export .export-info{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:1;min-width:0;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;text-align:left;white-space:normal}
+.edit-export .export-info:hover{background:transparent;color:inherit}
+.export-thumb{display:block;width:68px;height:45px;border-radius:5px;flex:none;background-size:cover;background-position:center}
+.export-text{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-align:left}
+.export-name{font-family:Inter,"PingFang SC",sans-serif;font-size:14px;line-height:21px;color:#cfcfd6;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.export-range{font-family:Inter,"PingFang SC",sans-serif;font-size:12px;line-height:19px;color:#aaaab3;margin-left:0}
+.export-actions{display:flex;align-items:center;gap:4px;flex:none}
+.edit-export .export-actions button{width:40px;height:40px;padding:0;margin:0;border:0;border-radius:8px;
+  background:transparent;color:#b2b2b4;display:grid;place-items:center;justify-content:center;flex:none}
+.edit-export .export-actions button:hover:not(:disabled){background:#37373c;color:white}
+.edit-export .export-actions button:disabled{opacity:.42}
+.edit-export .export-actions svg{width:17px;height:17px}

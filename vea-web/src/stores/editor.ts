@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { CLIP_SECONDS, INITIAL_CHOSEN_IDS } from '@/constants/defaults'
+import { INITIAL_CHOSEN_IDS } from '@/constants/defaults'
 import { buildAgentReply } from '@/services/agent'
 import { clipIndexAt, clipStart, createClips, totalDuration } from '@/services/roughCut'
 import { useAppStore } from '@/stores/app'
 import { useLibraryStore } from '@/stores/library'
 import { useSelectionStore } from '@/stores/selection'
-import type { ChatMessage, Clip } from '@/types'
+import type { ChatMessage, Clip, VideoFile } from '@/types'
 import { moveItem } from '@/utils/array'
 
 let messageSeq = 0
@@ -38,8 +38,45 @@ export const useEditorStore = defineStore('editor', () => {
     return library.files.find((file) => file.id === clip.fileId) ?? null
   })
 
+  /** 左侧素材列表悬浮预览：优先在中间预览区展示当前悬浮的素材 */
+  const hoverFileId = ref<string | null>(null)
+  const hoverFile = computed<VideoFile | null>(() => {
+    if (!hoverFileId.value) return null
+    return library.files.find((file) => file.id === hoverFileId.value) ?? null
+  })
+
+  function setHoverFile(id: string | null) {
+    hoverFileId.value = id
+  }
+
+  /** 左侧素材列表点选后保留的预览素材：鼠标移出后仍展示对应素材画面 */
+  const selectedPreviewId = ref<string | null>(null)
+  const selectedPreviewFile = computed<VideoFile | null>(() => {
+    if (!selectedPreviewId.value) return null
+    return library.files.find((file) => file.id === selectedPreviewId.value) ?? null
+  })
+
+  function setSelectedPreview(id: string | null) {
+    selectedPreviewId.value = id
+  }
+
+  /** 左侧素材选区悬浮滑动时，同步驱动中间预览视频的播放进度（秒） */
+  const previewSeek = ref<number | null>(null)
+  function setPreviewSeek(sec: number | null) {
+    previewSeek.value = sec
+  }
+
+  /** 每条素材在缩略图上拖出的选取范围（百分比），默认整段 0-100 */
+  const ranges = ref<Record<string, { start: number; end: number }>>({})
+  function setRange(fileId: string, start: number, end: number) {
+    ranges.value = { ...ranges.value, [fileId]: { start, end } }
+  }
+  function rangeOf(fileId: string) {
+    return ranges.value[fileId] ?? { start: 0, end: 100 }
+  }
+
   function setPlayhead(value: number) {
-    playheadSec.value = Math.min(Math.max(0, Math.round(value)), duration.value)
+    playheadSec.value = Math.min(Math.max(0, value), duration.value)
   }
 
   /** 发送剪辑意图；返回是否真正发送（用于清空输入框） */
@@ -55,7 +92,13 @@ export const useEditorStore = defineStore('editor', () => {
       { id: nextMessageId(), role: 'agent', text: result.reply },
     )
     clips.value = result.clips
+    // 发送新需求后清空所有素材的选区缓存，预览范围恢复整段 0-100%
+    ranges.value = {}
     playheadSec.value = 0
+    // 发送新需求后退出素材预览态，预览切到新生成的片段并恢复整段选区
+    hoverFileId.value = null
+    selectedPreviewId.value = null
+    previewSeek.value = null
     return true
   }
 
@@ -66,13 +109,13 @@ export const useEditorStore = defineStore('editor', () => {
   }
 
   function locateClip(index: number) {
-    playheadSec.value = clipStart(index)
+    playheadSec.value = clipStart(index, clips.value)
   }
 
   function moveClipUp(index: number) {
     if (index <= 0 || index >= clips.value.length) return
     clips.value = moveItem(clips.value, index, index - 1)
-    playheadSec.value = clipStart(index - 1)
+    playheadSec.value = clipStart(index - 1, clips.value)
   }
 
   function removeClip(index: number) {
@@ -81,7 +124,21 @@ export const useEditorStore = defineStore('editor', () => {
     const nextIndex = activeFileId
       ? clips.value.findIndex((clip) => clip.fileId === activeFileId)
       : -1
-    playheadSec.value = Math.max(0, nextIndex) * CLIP_SECONDS
+    playheadSec.value = clipStart(Math.max(0, nextIndex), clips.value)
+  }
+
+  /** 将预览中选中的视频片段导入导出列表 */
+  function addClip(fileId: string, startSec: number, endSec: number) {
+    const start = Math.max(0, startSec)
+    const end = Math.max(start + 0.1, endSec)
+    const clip: Clip = {
+      id: `clip-${fileId}-${Date.now()}-${clips.value.length}`,
+      fileId,
+      startSec: start,
+      endSec: end,
+    }
+    clips.value = [...clips.value, clip]
+    return clip
   }
 
   return {
@@ -92,11 +149,23 @@ export const useEditorStore = defineStore('editor', () => {
     activeIndex,
     activeClip,
     activeFile,
+    hoverFileId,
+    hoverFile,
+    setHoverFile,
+    selectedPreviewId,
+    selectedPreviewFile,
+    setSelectedPreview,
+    previewSeek,
+    setPreviewSeek,
+    ranges,
+    setRange,
+    rangeOf,
     setPlayhead,
     send,
     resetSession,
     locateClip,
     moveClipUp,
     removeClip,
+    addClip,
   }
 })

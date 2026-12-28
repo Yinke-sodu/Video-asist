@@ -12,7 +12,7 @@ nav{flex-direction:column;align-items:center;width:100%;height:auto;margin:0;gap
 /* 导航项仅显示图标（名称由悬浮气泡提示），44×44 方形热区居中 */
 nav button{flex-direction:column;width:44px;height:44px;padding:0;border:0;border-radius:9px;gap:0;color:#babac2;position:relative}
 nav svg{width:22px;height:22px}
-nav button.active{background:#19283f;color:#76afff}
+nav button.active{background:#1b2a4a;color:#3676f2}
 .crumb{flex-wrap:wrap;gap:3px}
 .crumb button{font-size:13px}
 aside button{padding:7px 6px;font-size:13px}

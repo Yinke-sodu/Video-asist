@@ -19,10 +19,21 @@ export function totalDuration(clips: Clip[]): number {
 /** 播放头所在的候选序号；无候选时返回 -1 */
 export function clipIndexAt(clips: Clip[], seconds: number): number {
   if (!clips.length) return -1
-  return Math.min(clips.length - 1, Math.max(0, Math.floor(seconds / CLIP_SECONDS)))
+  let elapsed = 0
+  for (let index = 0; index < clips.length; index += 1) {
+    const duration = Math.max(0, clips[index].endSec - clips[index].startSec)
+    if (seconds < elapsed + duration) return index
+    elapsed += duration
+  }
+  return clips.length - 1
 }
 
-/** 第 index 条候选在时间轴上的起点 */
-export function clipStart(index: number): number {
-  return index * CLIP_SECONDS
+/** 第 index 条候选在时间轴上的起点；传入 clips 时按各片段实际时长累加 */
+export function clipStart(index: number, clips?: Clip[]): number {
+  if (!clips) return index * CLIP_SECONDS
+  let elapsed = 0
+  for (let position = 0; position < index && position < clips.length; position += 1) {
+    elapsed += Math.max(0, clips[position].endSec - clips[position].startSec)
+  }
+  return elapsed
 }

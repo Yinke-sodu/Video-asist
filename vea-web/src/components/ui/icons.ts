@@ -131,4 +131,16 @@ export const ICONS: Record<string, IconDefinition> = {
     className: "lucide lucide-circle-question-mark lucide-help-circle lucide-circle-help",
     inner: "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"></path><path d=\"M12 17h.01\"></path>",
   },
+  Upload: {
+    className: "lucide lucide-upload",
+    inner: "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><path d=\"m17 8-5-5-5 5\"></path><path d=\"M12 3v12\"></path>",
+  },
+  Maximize: {
+    className: "lucide lucide-maximize",
+    inner: "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"></path><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"></path><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"></path><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"></path>",
+  },
+  Trash2: {
+    className: "lucide lucide-trash-2",
+    inner: "<path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"></line><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"></line>",
+  },
 }

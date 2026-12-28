@@ -1,22 +1,23 @@
 <script setup lang="ts">
-import AppButton from '@/components/ui/AppButton.vue'
 import ChatComposer from './ChatComposer.vue'
-import ChatMessageList from './ChatMessageList.vue'
 import { useEditorStore } from '@/stores/editor'
 
-/** 中栏：Agent 会话（消息区 + 输入区） */
+/** 中栏底部：输入区（有会话记录时在输入区上方展示消息） */
 const editor = useEditorStore()
 </script>
 
 <template>
-  <article class="stack">
-    <div class="bar">
-      <h3>Agent 会话</h3>
-      <span class="pill">示例会话</span>
-      <div class="grow"></div>
-      <AppButton icon="Plus" label="新会话" @click="editor.resetSession()" />
+  <article class="edit-composer">
+    <div v-if="editor.messages.length" class="edit-chat">
+      <div
+        v-for="message in editor.messages"
+        :key="message.id"
+        class="edit-msg"
+        :class="{ me: message.role === 'user' }"
+      >
+        {{ message.text }}
+      </div>
     </div>
-    <ChatMessageList />
     <ChatComposer />
   </article>
 </template>

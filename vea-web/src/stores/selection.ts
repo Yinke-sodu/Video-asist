@@ -24,5 +24,10 @@ export const useSelectionStore = defineStore('selection', () => {
     if (!has(id)) chosenIds.value = [...chosenIds.value, id]
   }
 
-  return { chosenIds, chosenCount, has, toggle, add }
+  /** 直接设置选中集合（用于单选与 Shift 连选） */
+  function set(ids: string[]) {
+    chosenIds.value = [...new Set(ids)]
+  }
+
+  return { chosenIds, chosenCount, has, toggle, add, set }
 })
