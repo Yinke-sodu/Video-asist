@@ -5,7 +5,7 @@ import AppIcon from '@/components/ui/AppIcon.vue'
 import { AXES } from '@/constants/axes'
 import type { AxisKey } from '@/types'
 
-/** 层级配置弹窗中的单层：维度下拉菜单 + 上移 + 移除 */
+/** 层级配置弹窗中的单层：可拖拽/键盘排序的标签 + 维度下拉菜单 + 上移 / 移除 */
 const props = defineProps<{
   axis: AxisKey
   index: number
@@ -53,7 +53,15 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="row panel level-row">
-    <b>第 {{ index + 1 }} 层</b>
+    <button
+      type="button"
+      class="level-handle"
+      aria-pressed="false"
+      aria-describedby="level-sort-help"
+    >
+      第 {{ index + 1 }} 层
+      <span class="sr-only">{{ currentLabel }}</span>
+    </button>
     <span ref="root" class="select-wrap grow" :class="{ open }">
       <button
         type="button"

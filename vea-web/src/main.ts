@@ -9,5 +9,6 @@ import '@/styles/layout.css'
 
 import App from './App.vue'
 import router from './router'
+import '@/web-components/SortableLevelList'
 
 createApp(App).use(createPinia()).use(router).mount('#app')
